@@ -41,7 +41,19 @@ export function tokenize(source: string): TokenCounts {
       continue;
     }
 
-    if (ch === "'" || ch === '"' || ch === "`") {
+    if (source.startsWith("#", i)) {
+      i++;
+      while (i < source.length && source[i] !== "\n") i++;
+      continue;
+    }
+
+    if (source.startsWith("--", i)) {
+      i += 2;
+      while (i < source.length && source[i] !== "\n") i++;
+      continue;
+    }
+
+    if (ch === "'" || ch === '"' || ch === "`" || ch === '"""') {
       const quote = ch;
       i++;
 

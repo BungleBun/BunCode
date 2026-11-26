@@ -6,7 +6,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 	const tokenListener = vscode.workspace.onDidSaveTextDocument( document =>{
 		const count = tokenize(document.getText());
-		console.log(`Tokens: ${count.total}`)
+		vscode.window.showInformationMessage(`Total tokens: ${count.total}, By kind: ${JSON.stringify(count.byKind)}`);
 	}
 	);
 
