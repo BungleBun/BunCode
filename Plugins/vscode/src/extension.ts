@@ -1,15 +1,14 @@
 import * as vscode from 'vscode';
+import {tokenize} from "./tokenizer";
 
 export function activate(context: vscode.ExtensionContext) {
-	console.log('Congratulations, your extension "helloworld-sample" is now active!');
+	vscode.window.showInformationMessage("Extension activated");
 
-	const disposable = vscode.commands.registerCommand('extension.helloWorld', () => {
-		vscode.window.showInformationMessage('Hello World!');
-	});
+	const tokenListener = vscode.workspace.onDidSaveTextDocument( document =>{
+		const count = tokenize(document.getText());
+		console.log(`Tokens: ${count.total}`)
+	}
+	);
 
-	const bingbong = vscode.commands.registerCommand('extension.BINGBING', () => {
-		vscode.window.showInformationMessage('FML BING BONG');
-	});
-
-	context.subscriptions.push(disposable, bingbong);
+	context.subscriptions.push(tokenListener);
 }

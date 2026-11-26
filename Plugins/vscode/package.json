@@ -6,6 +6,9 @@
   "engines": {
     "vscode": "^1.100.0"
   },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "scripts": {
     "compile": "tsc -p ./",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -18,15 +21,6 @@
     "typescript": "^7.0.2"
   },
   "contributes": {
-	"commands": [
-		{
-			"command": "extension.helloWorld",
-			"title": "Hello World"
-		},
-    {
-      "command": "extension.BINGBING",
-      "title": "BingBong"
-    }
-	]
+	"commands": []
 }
 }
